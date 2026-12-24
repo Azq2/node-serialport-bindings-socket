@@ -212,7 +212,8 @@ export class SocketPortBinding implements BindingPortInterface {
 	}
 
 	async flush(): Promise<void> {
-		this.client?.read(0x100000000);
+		this.client?.read();
+		this.internalBuffer = Buffer.alloc(0);
 	}
 
 	async set(_: SetOptions): Promise<void> {
